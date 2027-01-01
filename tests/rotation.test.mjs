@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { ACCOUNT, CYCLE_ORDER, SCHEMES, schemeCss, sha256, recognize } from '../extensions/firefox/catalog.mjs';
 import { INTERVAL, validateState, validateStyle, planRotation, ensureCredentials, armRotation, verifyCompilation, main } from '../scripts/rotate-schemes.mjs';
 
@@ -22,6 +23,23 @@ test('all catalog schemes participate once, rotate in the explicit order and rem
     assert.equal(await recognize(plan.css), plan.schemeId);
     assert.equal(plan.cssHash, await sha256(plan.css));
     assert.equal(plan.beforeHash, await sha256(style(CYCLE_ORDER[index]).css));
+  }
+});
+
+test('rotation accepts the previous Firefox inline CSS and publishes only current snapshots', async () => {
+  const module = execFileSync('git', ['show', 'firefox-v0.4.1:extensions/firefox/inline-schemes.mjs'],
+    { encoding: 'utf8', maxBuffer: 3 * 1024 * 1024 });
+  const previous = JSON.parse(module.slice(module.indexOf('{'), module.lastIndexOf('}') + 1));
+  for (const [id, css] of Object.entries(previous)) {
+    const saved = `\r\n${css.replaceAll('\n', '\r\n')}\r\n`;
+    assert.equal(await recognize(saved), id);
+    const current = { ...style(id), css: saved };
+    const plan = await planRotation(initial(), current, now);
+    const next = CYCLE_ORDER[(CYCLE_ORDER.indexOf(id) + 1) % CYCLE_ORDER.length];
+    assert.equal(plan.schemeId, next);
+    assert.equal(plan.css, schemeCss(next));
+    assert.equal(plan.beforeHash, await sha256(saved));
+    await assert.rejects(planRotation(initial(), { ...current, css: saved + 'body{color:red}' }, now), /Неизвестный/);
   }
 });
 

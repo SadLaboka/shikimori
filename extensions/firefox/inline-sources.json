@@ -40,14 +40,14 @@
       "crlfCharacters": 502074
     },
     "gold-jade": {
-      "sha256": "65a04d850933112ae83d67715ec4529a2b3af91b9171a65d03001b839c6437d2",
-      "characters": 487715,
-      "crlfCharacters": 505754
+      "sha256": "d21c90f88852ba2aafccf056a40449ee3dc778404258d2a0cd12c9ae89c90ade",
+      "characters": 487630,
+      "crlfCharacters": 505669
     },
     "frieren-fern": {
-      "sha256": "1f8c0a125d278df6250c50fa2db42041c07428cc889fbcd2e68fc70cc6506d2d",
-      "characters": 485736,
-      "crlfCharacters": 503760
+      "sha256": "966ae091b313d36d31b16dbdc10d2b715ab089681f6f5bfe0edb4bff6ce99bbc",
+      "characters": 486079,
+      "crlfCharacters": 504113
     }
   }
 }

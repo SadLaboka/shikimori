@@ -86,10 +86,15 @@ export const SCHEMES = Object.freeze([
     "name": "Gold & Jade",
     "description": "Улькиорра и Йоруичи",
     "file": "css/themes/gold-jade/styles.css",
-    "revision": "0609262a74d2551d265167e5c5590b1f1b8319bc",
+    "revision": "097fcc379eca82aa1f3309a35a41f024a9811e51",
     "previousRevision": "ed4ab4191c58f9ebdfe4f1a8293195d27d9498d5",
     "previousSourceTag": "firefox-v0.3.2",
     "historicalSources": [
+      {
+        "revision": "0609262a74d2551d265167e5c5590b1f1b8319bc",
+        "sourceSha256": "dab09335328eb2626f8651e71f49371a8288b3fedbd4f0697f730b9322931d10",
+        "inlineSha256": "65a04d850933112ae83d67715ec4529a2b3af91b9171a65d03001b839c6437d2"
+      },
       {
         "revision": "3b23783249af954943741a37b317a121c1623ad6",
         "sourceSha256": "fe7e8afd281490f99a9e16a1d6bd1626972417035318582e7015c5f9a5d9230b"
@@ -115,7 +120,7 @@ export const SCHEMES = Object.freeze([
         "sourceSha256": "5a108c3f1e27190d62432f889846bfda99cc19ddaeba39053dc165c521c398e5"
       }
     ],
-    "sourceSha256": "dab09335328eb2626f8651e71f49371a8288b3fedbd4f0697f730b9322931d10",
+    "sourceSha256": "4537ba8fd8bb82b5a901034c17cd46a0eb2397f52de8578d3ac6c56129077562",
     "previousSourceSha256": "db4b0a10ee5523ba8c4fad7ce85932386c7b579c56844a38c45ec5e1d04454bc",
     "currentSourceSha256": "4537ba8fd8bb82b5a901034c17cd46a0eb2397f52de8578d3ac6c56129077562"
   }),
@@ -124,10 +129,15 @@ export const SCHEMES = Object.freeze([
     "name": "Frieren & Fern",
     "description": "Фрирен и Ферн",
     "file": "css/themes/frieren-fern/styles.css",
-    "revision": "e44ba10cba9f25828b941815d5d7d5f0764410c0",
-    "sourceSha256": "37c13d79d001fae30f551c2f9017fab6236d42887eda170c493240e0d7a4d4ae",
+    "revision": "ea7a83d6662e2e888e557ee6f897ce189d55415a",
+    "sourceSha256": "fb0df39c98947de2ded1473cc6bd6db700464f920acb651dd21a852cb32ed782",
     "currentSourceSha256": "fb0df39c98947de2ded1473cc6bd6db700464f920acb651dd21a852cb32ed782",
     "historicalSources": [
+      {
+        "revision": "e44ba10cba9f25828b941815d5d7d5f0764410c0",
+        "sourceSha256": "37c13d79d001fae30f551c2f9017fab6236d42887eda170c493240e0d7a4d4ae",
+        "inlineSha256": "1f8c0a125d278df6250c50fa2db42041c07428cc889fbcd2e68fc70cc6506d2d"
+      },
       {
         "revision": "4c32a35344e94526138c270d20be0b8fd83099b2",
         "sourceSha256": "39d1eed59ca876e33f2f9458b6bd3e6a59e5872fd0891e7bdc8450c25bfe8a71"
@@ -161,12 +171,14 @@ export async function recognize(css) {
   // recognition; transaction hashes and backups must retain the exact bytes.
   const normalized = css.replaceAll('\r\n', '\n');
   const hash = await sha256(normalized);
-  const matchesBlock = candidate => normalized.trim() === candidate.trim();
+  const block = normalized.trim();
+  const blockHash = block === normalized ? hash : await sha256(block);
+  const matchesBlock = candidate => block === candidate.trim();
   for (const scheme of SCHEMES) {
     const historicalSources = [{ revision: scheme.revision ?? REVISION }, ...(scheme.historicalSources ?? []),
       ...(scheme.previousRevision ? [{ revision: scheme.previousRevision, sourceSha256: scheme.previousSourceSha256 }] : [])];
     for (const source of historicalSources) {
-      if (hash === source.sourceSha256) return scheme.id;
+      if (hash === source.sourceSha256 || blockHash === source.inlineSha256) return scheme.id;
       for (const imports of [BASE_IMPORTS, LEGACY_BASE_IMPORTS]) {
         for (const useMirrors of [false, true]) {
           const previous = schemeImports(scheme.id, source.revision, imports, useMirrors);
