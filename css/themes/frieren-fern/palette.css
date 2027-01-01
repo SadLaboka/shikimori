@@ -42,6 +42,10 @@ html:root {
   content: "*Frieren & Fern*";
 }
 
+.p-profiles .profile-head .avatar::before {
+  background-image: url("https://raw.githubusercontent.com/SadLaboka/shikimori/f22e0ff977f1658532593ea20eea275716e1163d/css/themes/frieren-fern/assets/dancing-avatar-violet.webp");
+}
+
 .p-profiles .profile-head .c-brief header.head .aliases,
 .profile-content .about.block a[href$="tiermaker.com/list/anime/anime--15930092/5902281"] img {
   filter: hue-rotate(-48deg) brightness(1.75);
