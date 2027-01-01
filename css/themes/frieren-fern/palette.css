@@ -1,0 +1,138 @@
+/* Frieren & Fern */
+html:root {
+  --ff-ice: 101, 220, 255;
+  --ff-lilac: 205, 154, 255;
+  --white-color: 246, 248, 255;
+  --light-color: 216, 225, 246;
+  --dark-color: 175, 187, 217;
+  --bright-color: var(--ff-ice);
+  --dull-color: 148, 160, 194;
+  --input-color: 140, 157, 189;
+  --hover-bottoms-1: 29, 40, 67;
+  --buttoms-color: 20, 27, 48;
+  --hover-buttoms-2: 80, 52, 126;
+  --very-high-rating: 255, 222, 157;
+  --high-rating: var(--ff-ice);
+  --average-rating: 116, 128, 198;
+  --small-rating: 65, 53, 105;
+  --time-filled: var(--ff-ice);
+  --time-empty: 30, 39, 67;
+  --anime-inprocess: 30, 71, 108;
+  --anime-complete: 27, 117, 148;
+  --manga-inprocess: 98, 56, 149;
+  --manga-complete: 145, 85, 199;
+  --hover-color: var(--ff-lilac);
+  --shadows-color: 2, 4, 13;
+  --block-color: 12, 17, 33;
+  --menu-back: 6, 9, 23;
+  --nick-cover: 35, 40, 76;
+  --popup-color: 29, 28, 57;
+  background-color: #050813;
+}
+
+.profile-head .c-history,
+.profile-content > .cc-2 > .c-right > .cc-2a,
+.l-top_menu-v2 .menu-dropdown.profile,
+.l-top_menu-v2 .menu-icon.sign_in {
+  --bright-color: var(--ff-lilac);
+  --hover-color: var(--ff-ice);
+}
+
+.l-footer::after {
+  content: "*Frieren & Fern*";
+}
+
+.p-profiles .profile-head .c-brief header.head .aliases,
+.profile-content .about.block a[href$="tiermaker.com/list/anime/anime--15930092/5902281"] img {
+  filter: hue-rotate(-48deg) brightness(1.75);
+}
+
+.b-stats_bar:is(.anime, .manga) .bar > :is(.first, .second, .third) {
+  color: rgb(var(--white-color));
+  opacity: 1;
+}
+
+body::after {
+  background-color: #050813;
+  background-image: none;
+}
+
+/* One animated image, three viewports. The two 720 x 1278 portraits
+   occupy the top row. The 1180 x 100 strip starts at (130, 1280). */
+@media (min-width: 1280px) {
+  html:root {
+    --ff-scene: url("https://raw.githubusercontent.com/SadLaboka/shikimori/feba1582cf895d562ff96b90cee5c70d1ac383e6/css/themes/frieren-fern/assets/night.avif");
+    --ff-center: 1200px;
+    --ff-fade: clamp(24px, 4vh, 60px);
+  }
+
+  body {
+    background-color: rgba(5, 8, 19, 0.14);
+  }
+
+  .l-top_menu-v2 .global-search input::placeholder {
+    color: rgb(var(--light-color));
+    text-shadow: 0 1px 3px #050813;
+    opacity: 1;
+  }
+
+  html::after,
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-color: transparent;
+    background-image: var(--ff-scene);
+    background-repeat: no-repeat;
+  }
+
+  html::after {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, calc(var(--ff-center) + 5 * var(--ff-fade)));
+    height: 100px;
+    background-size: calc(100% * 1440 / 1180) 1380%;
+    background-position: center bottom;
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+
+  body::before,
+  body::after {
+    --gutter: calc((100vw - var(--wide-page-width)) / 2);
+    --side: calc(var(--gutter) + var(--ff-fade));
+    --portrait: clamp(var(--side), calc(100vh * 720 / 1278), max(180px, 2.4 * var(--gutter)));
+    --focus: calc(var(--gutter) / 2);
+    --edge: clamp(0px, calc(50vh - var(--portrait) * 639 / 720), 8vh);
+    width: var(--side);
+    height: min(100vh, calc(var(--portrait) * 1278 / 720));
+    top: 50%;
+    transform: translateY(-50%);
+    background-size: calc(2 * var(--portrait)) auto;
+    background-position-y: min(0px, calc(50vh - var(--portrait) * 639 / 720));
+    mask-image: linear-gradient(to var(--inside), black calc(100% - var(--ff-fade)), transparent),
+                linear-gradient(transparent, black var(--edge), black calc(100% - var(--edge)), transparent);
+    mask-composite: intersect;
+  }
+
+  body::before {
+    --inside: right;
+    left: 0;
+    background-position-x: clamp(calc(var(--side) - var(--portrait)), calc(var(--focus) - var(--portrait) * 0.54), 0px);
+  }
+
+  body::after {
+    --inside: left;
+    left: auto;
+    right: 0;
+    background-position-x: right clamp(calc(var(--side) - var(--portrait)), calc(var(--focus) - var(--portrait) * 0.60), 0px);
+  }
+}
+
+@media (min-width: 2560px) {
+  html:root:has(body#profiles_show) {
+    --ff-center: clamp(1200px, 46.875vw, 1800px);
+  }
+}
