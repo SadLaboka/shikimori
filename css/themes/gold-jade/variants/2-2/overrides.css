@@ -26,7 +26,7 @@ html:root {
     z-index: -2;
     pointer-events: none;
     transform: translateX(-50%);
-    background: url("https://raw.githubusercontent.com/SadLaboka/shikimori/10285d94bd3e6a09b25c939a8f053f80c5bac27d/css/themes/gold-jade/assets/header-bridge-1180x100-optimized.webp") center top / 100% 100% no-repeat;
+    background: url("https://raw.githubusercontent.com/SadLaboka/shikimori/437cda8d7dc5bb92430fcd2c4899725d23a62fa9/css/themes/gold-jade/assets/header-bridge.avif") center top / 100% 100% no-repeat;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--gj-edge-fade), #000 calc(100% - var(--gj-edge-fade)), transparent), linear-gradient(to bottom, #000 60%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 var(--gj-edge-fade), #000 calc(100% - var(--gj-edge-fade)), transparent), linear-gradient(to bottom, #000 60%, transparent);
     -webkit-mask-composite: source-in;
@@ -56,7 +56,7 @@ html:root {
     left: 0;
     right: auto;
     width: min(100vw, max(calc(100vh * 941 / 1671), calc((100vw - var(--wide-page-width)) / 2 + var(--gj-edge-fade))));
-    background-image: url("https://raw.githubusercontent.com/SadLaboka/shikimori/20cabc8b7165ed2189b2194ce8cc814246a83995/assets/images/ebc59a473be28eee531ad4f8ca8196950c3d7e46fb0279df63aa92bf185ea893.webp");
+    background-image: url("https://raw.githubusercontent.com/SadLaboka/shikimori/437cda8d7dc5bb92430fcd2c4899725d23a62fa9/css/themes/gold-jade/assets/ulquiorra.avif");
     -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--gj-edge-fade));
     mask-image: linear-gradient(to right, transparent, #000 var(--gj-edge-fade));
   }
@@ -65,7 +65,7 @@ html:root {
     left: auto;
     right: 0;
     width: min(100vw, max(calc(100vh * 720 / 1280), calc((100vw - var(--wide-page-width)) / 2 + var(--gj-edge-fade))));
-    background-image: url("https://raw.githubusercontent.com/SadLaboka/shikimori/52eeaee3410b000f7b6a66f8a96686ce141c5523/css/themes/gold-jade/assets/yoruichi-claw-discharges-no-vapor.webp");
+    background-image: url("https://raw.githubusercontent.com/SadLaboka/shikimori/437cda8d7dc5bb92430fcd2c4899725d23a62fa9/css/themes/gold-jade/assets/yoruichi.avif");
     transform: none;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--gj-edge-fade));
     mask-image: linear-gradient(to right, transparent, #000 var(--gj-edge-fade));
