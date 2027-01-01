@@ -117,7 +117,7 @@ export const SCHEMES = Object.freeze([
     ],
     "sourceSha256": "dab09335328eb2626f8651e71f49371a8288b3fedbd4f0697f730b9322931d10",
     "previousSourceSha256": "db4b0a10ee5523ba8c4fad7ce85932386c7b579c56844a38c45ec5e1d04454bc",
-    "currentSourceSha256": "dab09335328eb2626f8651e71f49371a8288b3fedbd4f0697f730b9322931d10"
+    "currentSourceSha256": "4537ba8fd8bb82b5a901034c17cd46a0eb2397f52de8578d3ac6c56129077562"
   }),
   Object.freeze({
     "id": "frieren-fern",
@@ -126,7 +126,7 @@ export const SCHEMES = Object.freeze([
     "file": "css/themes/frieren-fern/styles.css",
     "revision": "e44ba10cba9f25828b941815d5d7d5f0764410c0",
     "sourceSha256": "37c13d79d001fae30f551c2f9017fab6236d42887eda170c493240e0d7a4d4ae",
-    "currentSourceSha256": "37c13d79d001fae30f551c2f9017fab6236d42887eda170c493240e0d7a4d4ae",
+    "currentSourceSha256": "fb0df39c98947de2ded1473cc6bd6db700464f920acb651dd21a852cb32ed782",
     "historicalSources": [
       {
         "revision": "4c32a35344e94526138c270d20be0b8fd83099b2",
