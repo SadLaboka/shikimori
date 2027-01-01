@@ -34,6 +34,7 @@ $jsonChanges = @(
     '{"manifest_version":3,"version":"0.2.1","permissions":["storage"],"browser_specific_settings":{"gecko":{"id":"test@example","update_url":"https://other.invalid/updates.json"}}}'
 )
 $jsonFiles = @()
+$sizeFiles = @()
 try {
     & (Join-Path $root 'scripts/verify-firefox-signed.ps1') -UnsignedPath $unsigned -SignedPath $signed
     foreach ($invalid in @($unsigned, $changed, $extra, $caseChanged)) {
@@ -50,5 +51,24 @@ try {
         catch { $rejected = $true }
         if (-not $rejected) { throw 'Changed manifest fields were accepted.' }
     }
-    Write-Output 'PASS: exact files and equivalent JSON accepted; changed files, names, permissions, ID, version and update URL rejected.'
-} finally { foreach ($file in (@($unsigned, $signed, $changed, $extra, $caseChanged, $jsonSource, $reformatted) + $jsonFiles)) { Remove-Item -LiteralPath $file -Force } }
+    foreach ($case in @(
+        @{ Name = 'inline-schemes.mjs'; Length = 2MB; Allowed = $true }
+        @{ Name = 'inline-schemes.mjs'; Length = 2MB + 1; Allowed = $false }
+        @{ Name = 'INLINE-SCHEMES.MJS'; Length = 2000001; Allowed = $false }
+        @{ Name = 'popup.mjs'; Length = 2000001; Allowed = $false }
+    )) {
+        $payload = 'x' * $case.Length
+        $base = New-Fixture ("base-$suffix-" + $sizeFiles.Count + '.zip') $payload $false $false $case.Name
+        $sizeFiles += $base
+        $candidate = New-Fixture ("signed-$suffix-" + $sizeFiles.Count + '.xpi') $payload $true $false $case.Name
+        $sizeFiles += $candidate
+        $accepted = $true
+        try { & (Join-Path $root 'scripts/verify-firefox-signed.ps1') -UnsignedPath $base -SignedPath $candidate }
+        catch {
+            if ($_.Exception.Message -notlike 'Package entry exceeds *') { throw }
+            $accepted = $false
+        }
+        if ($accepted -ne $case.Allowed) { throw "Unexpected size check for $($case.Name) at $($case.Length) bytes." }
+    }
+    Write-Output 'PASS: exact files and equivalent JSON accepted; file size limits and manifest checks enforced.'
+} finally { foreach ($file in (@($unsigned, $signed, $changed, $extra, $caseChanged, $jsonSource, $reformatted) + $jsonFiles + $sizeFiles)) { Remove-Item -LiteralPath $file -Force } }

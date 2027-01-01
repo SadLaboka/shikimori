@@ -11,7 +11,10 @@ function Read-Package([string]$PackagePath) {
         if ($archive.Entries.Count -gt 100) { throw 'Unexpected package entry count.' }
         foreach ($entry in $archive.Entries) {
             if ($entry.FullName.EndsWith('/')) { continue }
-            if ($files.ContainsKey($entry.FullName) -or $entry.Length -gt 2000000) { throw 'Duplicate or oversized package entry.' }
+            if ($files.ContainsKey($entry.FullName)) { throw "Duplicate package entry: $($entry.FullName)" }
+            # The four reviewed CSS snapshots occupy 2,021,012 bytes after JS escaping.
+            $limit = if ($entry.FullName -ceq 'inline-schemes.mjs') { 2MB } else { 2000000 }
+            if ($entry.Length -gt $limit) { throw "Package entry exceeds $limit bytes: $($entry.FullName)" }
             $stream = $entry.Open(); $buffer = [IO.MemoryStream]::new()
             try {
                 $stream.CopyTo($buffer); $bytes = $buffer.ToArray()
