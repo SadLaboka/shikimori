@@ -12,7 +12,7 @@ Workflow [Rotate Shikimori schemes](../.github/workflows/rotate-schemes.yml) р�
   публичного репозитория GitHub отключает расписание.
 - Каталог общий с расширением: `extensions/firefox/catalog.mjs`, функции
   `recognize`, `nextSchemeId`, `schemeCss` и явный `CYCLE_ORDER`.
-  Сейчас: Основная → Emerald & Scarlet → Gold & Jade → Основная.
+  Порядок с 0.4.1 — Основная → Emerald & Scarlet → Gold & Jade → Frieren & Fern → Основная.
 - Перед каждым переключением читаются аккаунт и сохранённый CSS.
   Неизвестный CSS и неправильный владелец останавливают запись.
 - Распознавание известных блоков учитывает LF/CRLF и пробелы по краям, которые
@@ -35,8 +35,8 @@ Workflow [Rotate Shikimori schemes](../.github/workflows/rotate-schemes.yml) р�
   повторной отправки и автоматического отката нет.
 - Открытые страницы не перезагружаются. Новый CSS виден после перехода/обновления.
 
-Для полного CSS каталога 0.4.0 требуется Firefox-расширение 0.4.0. Версия 0.3.9
-не распознаёт новые снимки. Меню может попросить заново прочитать состояние,
+Для четвёртой схемы требуется расширение Firefox 0.4.1 или новее.
+Версия 0.4.0 не распознаёт Frieren & Fern. Меню может попросить заново прочитать состояние,
 если Actions уже изменил CSS. Общей блокировки между
 Firefox и GitHub нет: узкое окно между последним GET и PATCH остаётся,
 поскольку API Shikimori не документирует условную атомарную запись.
@@ -109,7 +109,7 @@ refresh OAuth. Оно не разрешает автоматически доб�
 
 ## Данные и восстановление
 
-### Полный CSS в 0.4.0
+### Полный CSS с версии 0.4.0
 
 `schemeCss` возвращает готовый CSS из `extensions/firefox/inline-schemes.mjs`.
 CSS-импортов нет: ни расширение, ни Actions не зависят от загрузки CSS сервером
@@ -125,7 +125,7 @@ Shikimori; авторство остаётся в исходных архива�
 
 Проверяются лимиты 512000 символов и байтов UTF-8, включая сохранение редактором
 с CRLF. Снимок нельзя обновлять одной пересборкой без новой проверки CSSOM,
-состояний и API: одобренные хэши трёх payload записаны в `inline-sources.json`.
+состояний и API. Хэши четырёх проверенных схем записаны в `inline-sources.json`.
 После проверки пересборка — `node scripts/build-inline-schemes.mjs --write`.
 При выпуске сборку `--check` проверяют оба workflow.
 
@@ -240,6 +240,7 @@ pwsh -NoProfile -File tests/rotation-upload.tests.ps1
 node scripts/build-css.mjs --check
 node scripts/build-emerald-scarlet.mjs --check
 node scripts/build-gold-jade.mjs --check
+node scripts/build-frieren-fern.mjs --check
 node scripts/build-inline-schemes.mjs --check
 git diff --check
 ```
