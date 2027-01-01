@@ -51,6 +51,17 @@ html:root {
   filter: hue-rotate(-48deg) brightness(1.75);
 }
 
+/* Tint the right side of the same animated banner before the shared filter. */
+.p-profiles .profile-head .c-brief header.head .aliases::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: inherit;
+  filter: sepia(1) hue-rotate(275deg) saturate(6) brightness(0.85) contrast(1.08);
+  mask-image: linear-gradient(to right, transparent calc(50% - 42px), black calc(50% + 16px));
+}
+
 .b-stats_bar:is(.anime, .manga) .bar > :is(.first, .second, .third) {
   color: rgb(var(--white-color));
   opacity: 1;
