@@ -118,10 +118,25 @@ export const SCHEMES = Object.freeze([
     "sourceSha256": "dab09335328eb2626f8651e71f49371a8288b3fedbd4f0697f730b9322931d10",
     "previousSourceSha256": "db4b0a10ee5523ba8c4fad7ce85932386c7b579c56844a38c45ec5e1d04454bc",
     "currentSourceSha256": "dab09335328eb2626f8651e71f49371a8288b3fedbd4f0697f730b9322931d10"
+  }),
+  Object.freeze({
+    "id": "frieren-fern",
+    "name": "Frieren & Fern",
+    "description": "Фрирен и Ферн",
+    "file": "css/themes/frieren-fern/styles.css",
+    "revision": "e44ba10cba9f25828b941815d5d7d5f0764410c0",
+    "sourceSha256": "37c13d79d001fae30f551c2f9017fab6236d42887eda170c493240e0d7a4d4ae",
+    "currentSourceSha256": "37c13d79d001fae30f551c2f9017fab6236d42887eda170c493240e0d7a4d4ae",
+    "historicalSources": [
+      {
+        "revision": "4c32a35344e94526138c270d20be0b8fd83099b2",
+        "sourceSha256": "39d1eed59ca876e33f2f9458b6bd3e6a59e5872fd0891e7bdc8450c25bfe8a71"
+      }
+    ]
   })
 ]);
 // Explicit order: do not silently rearrange it when the popup catalog changes.
-export const CYCLE_ORDER = Object.freeze(['main', 'emerald-scarlet', 'gold-jade']);
+export const CYCLE_ORDER = Object.freeze(['main', 'emerald-scarlet', 'gold-jade', 'frieren-fern']);
 export function nextSchemeId(current) {
   const index = CYCLE_ORDER.indexOf(current);
   return index < 0 ? null : CYCLE_ORDER[(index + 1) % CYCLE_ORDER.length];

@@ -119,7 +119,10 @@ test('inline hover CSS matches the shared component and both old and new imports
     assert.equal(await recognize(`${schemeImports(scheme.id)}\n\n${LEGACY_AVATAR_HOVER_CSS}`), scheme.id);
     assert.equal(await recognize(legacyCss(scheme.id)), scheme.id);
   }
-  assert.equal(nextSchemeId('main'), 'emerald-scarlet'); assert.equal(nextSchemeId('emerald-scarlet'), 'gold-jade'); assert.equal(nextSchemeId('gold-jade'), 'main');
+  assert.equal(nextSchemeId('main'), 'emerald-scarlet');
+  assert.equal(nextSchemeId('emerald-scarlet'), 'gold-jade');
+  assert.equal(nextSchemeId('gold-jade'), 'frieren-fern');
+  assert.equal(nextSchemeId('frieren-fern'), 'main');
   assert.equal(nextSchemeId(null), null);
 });
 
@@ -170,13 +173,33 @@ test('Gold and Jade from the previous release remains recognizable and can switc
     assert.equal(await recognize(previous), 'gold-jade');
     const f = fixture(); f.change({ css: previous });
     const result = await f.publisher.cycle();
-    assert.equal(result.view.schemeId, 'main'); assert.equal(f.data.backups[0].css, previous);
+    assert.equal(result.view.schemeId, 'frieren-fern'); assert.equal(f.data.backups[0].css, previous);
     const restored = await f.publisher.restore(result.view.snapshot);
     assert.equal(restored.view.schemeId, 'gold-jade'); assert.equal(f.current.css, previous);
   }
 });
 
-test('avatar cycle reads fresh state, supports old imports and cycles all three schemes with one PATCH', async () => {
+test('the first published Frieren CSS is recognized and the inline version uses both pinned animations', async () => {
+  const scheme = SCHEMES.find(item => item.id === 'frieren-fern');
+  const first = scheme.historicalSources[0];
+  const original = execFileSync('git', ['show', `${first.revision}:${scheme.file}`], { encoding: 'utf8' });
+  assert.equal(await sha256(original), first.sourceSha256);
+  assert.equal(await recognize(original), scheme.id);
+  const css = schemeCss(scheme.id);
+  for (const [file, digest] of [
+    ['night.avif', '666250cfffcef4536ecc694cd74264f59c0437fb46a5ee27ff679abf4a21e3c2'],
+    ['dancing-avatar-violet.webp', '2b44624357cb7c653cab75cc367274cc3cfa9c9a05a2df68a39ce27870d15633'],
+  ]) {
+    const path = `css/themes/frieren-fern/assets/${file}`;
+    const urls = [...css.matchAll(/https:\/\/raw\.githubusercontent\.com\/SadLaboka\/shikimori\/([a-f0-9]{40})\/([^"')]+)/g)]
+      .filter(match => match[2] === path);
+    assert.equal(urls.length, 1);
+    const bytes = execFileSync('git', ['show', `${urls[0][1]}:${path}`], { maxBuffer: 20 * 1024 * 1024 });
+    assert.equal(Buffer.from(await crypto.subtle.digest('SHA-256', bytes)).toString('hex'), digest);
+  }
+});
+
+test('avatar cycle reads fresh state, supports old imports and cycles all four schemes with one PATCH per step', async () => {
   const f = fixture(); f.change({ css: schemeImports('main') });
   let result = await f.publisher.cycle();
   assert.equal(result.kind, 'success'); assert.equal(result.view.schemeId, 'emerald-scarlet');
@@ -185,7 +208,10 @@ test('avatar cycle reads fresh state, supports old imports and cycles all three 
   result = await f.publisher.cycle();
   assert.equal(result.view.schemeId, 'gold-jade'); assert.equal(f.calls.filter(call => call.method === 'PATCH').length, 2);
   result = await f.publisher.cycle();
-  assert.equal(result.view.schemeId, 'main'); assert.equal(f.calls.filter(call => call.method === 'PATCH').length, 3);
+  assert.equal(result.view.schemeId, 'frieren-fern'); assert.equal(f.calls.filter(call => call.method === 'PATCH').length, 3);
+  assert.equal(f.current.css, schemeCss('frieren-fern'));
+  result = await f.publisher.cycle();
+  assert.equal(result.view.schemeId, 'main'); assert.equal(f.calls.filter(call => call.method === 'PATCH').length, 4);
 });
 
 test('avatar cycle never guesses unknown CSS, overwrites a conflict or bypasses a pending operation', async () => {

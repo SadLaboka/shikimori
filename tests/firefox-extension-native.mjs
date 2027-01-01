@@ -54,7 +54,7 @@ try{
   const shiki=tree.contexts[0]?.context??(await bidi.command('browsingContext.create',{type:'tab'})).context;
   let css=schemeCss('main'),revision=1,patches=0,userId=ACCOUNT.userId,compilationFailed=false,compilations=0;
   const requests=[];let releaseVersion="9.9.9",releaseStatus=200,updateChecks=0;
-  const patchSchemes=["emerald-scarlet","main","emerald-scarlet","main","emerald-scarlet","gold-jade","main","gold-jade"];
+  const patchSchemes=["emerald-scarlet","main","emerald-scarlet","main","emerald-scarlet","gold-jade","frieren-fern","main","gold-jade"];
   await bidi.command('session.subscribe',{events:['network.beforeRequestSent']});
   await bidi.command('network.addIntercept',{phases:['beforeRequestSent'],urlPatterns:[{type:'pattern',protocol:'https'}]});
   // Intercept all HTTPS traffic before any Shikimori page is opened.
@@ -141,7 +141,7 @@ try{
   let popup=await openPopup();
   timings.openMenuMs=Math.round(performance.now()-openStart);
   assert.match(await evaluate(popup,"document.querySelector('#current').textContent"),/Основная/);
-  assert.equal(await evaluate(popup,"document.querySelectorAll('.scheme').length"),3);
+  assert.equal(await evaluate(popup,"document.querySelectorAll('.scheme').length"),SCHEMES.length);
   assert.equal(updateChecks,0,'Opening the popup must not contact GitHub');
   await evaluate(popup,"document.querySelector('#check-update').click()");
   await wait(popup,"document.querySelector('#check-update').textContent==='Скачать 9.9.9'");
@@ -222,29 +222,31 @@ try{
   assert.equal(css,schemeCss('emerald-scarlet'));assert.equal(patches,5,'A double click must cause only one PATCH');
   await clickAvatar();await wait(shiki,"document.body?.dataset.scheme==='gold-jade'");
   assert.equal(css,schemeCss('gold-jade'));assert.equal(patches,6);
+  await clickAvatar();await wait(shiki,"document.body?.dataset.scheme==='frieren-fern'");
+  assert.equal(css,schemeCss('frieren-fern'));assert.equal(patches,7);
   await clickAvatar();await wait(shiki,"document.body?.dataset.scheme==='main'");
-  assert.equal(css,schemeCss('main'));assert.equal(patches,7);
+  assert.equal(css,schemeCss('main'));assert.equal(patches,8);
   await evaluate(popup,"document.querySelector('#refresh').click()");await wait(popup,"document.querySelector('#current').textContent.includes('Основная')&&document.querySelector('#refresh').disabled===false");
   await evaluate(popup,"document.querySelector('[data-scheme=\"gold-jade\"] button').click()");
-  await wait(shiki,"document.body?.dataset.scheme==='gold-jade'");assert.equal(css,schemeCss('gold-jade'));assert.equal(patches,8);
+  await wait(shiki,"document.body?.dataset.scheme==='gold-jade'");assert.equal(css,schemeCss('gold-jade'));assert.equal(patches,9);
   css='body{color:orange}';const unknownStarted=requests.length;
   await clickAvatar();
   await wait(shiki,"[...document.querySelectorAll('[role=status]')].some(el=>el.textContent.includes('не распознан'))");
-  assert.equal(patches,8);assert.ok(requests.length>unknownStarted);
+  assert.equal(patches,9);assert.ok(requests.length>unknownStarted);
   css=schemeCss('main');userId=1;
   await clickAvatar();
   await wait(shiki,"[...document.querySelectorAll('[role=status]')].some(el=>el.textContent.includes('нужен аккаунт SadLaboka'))");
-  assert.equal(patches,8);
+  assert.equal(patches,9);
   userId=1;await evaluate(popup,"document.querySelector('#refresh').click()");
   await wait(popup,"document.querySelector('#status').textContent.includes('нужен аккаунт SadLaboka')");
-  assert.equal(await evaluate(popup,"document.querySelector('[data-scheme=\"main\"] button').disabled"),true);assert.equal(patches,8);
+  assert.equal(await evaluate(popup,"document.querySelector('[data-scheme=\"main\"] button').disabled"),true);assert.equal(patches,9);
   await bidi.command('browsingContext.close',{context:shiki});
   await evaluate(popup,"document.querySelector('#refresh').click()");
   await wait(popup,"document.querySelector('#status').textContent.includes('Открой Shikimori')");
   await screenshot(popup,'popup-no-tab.png');
   if(requireInlineCss)assert.equal(compilations,0,'Complete snapshots must not need cache resets');
   else if(failApiCompilation)assert.equal(compilations,patches,'Every failed API compilation must be repaired once without another PATCH');
-  const report={browser:session.capabilities.browserVersion,extensionVersion:manifest.version,installed:true,sessionAndCsrfVerified:true,switch:true,restore:true,popupClosure:true,settingsPersisted:true,progressStagesVerified:true,activeTabReloadVerified:true,threeSchemeCycle:true,goldJadePopupApply:true,manualUpdateChecks:true,updateChecks,avatarDoubleClickGuard:true,avatarSyntheticClickBlocked:true,avatarUnknownCssBlocked:true,avatarWrongUserBlocked:true,wrongAccountBlocked:true,missingTabHandled:true,patches,failApiCompilation,requireInlineCss,compilations,timings,requests};
+  const report={browser:session.capabilities.browserVersion,extensionVersion:manifest.version,installed:true,sessionAndCsrfVerified:true,switch:true,restore:true,popupClosure:true,settingsPersisted:true,progressStagesVerified:true,activeTabReloadVerified:true,fourSchemeCycle:true,goldJadePopupApply:true,manualUpdateChecks:true,updateChecks,avatarDoubleClickGuard:true,avatarSyntheticClickBlocked:true,avatarUnknownCssBlocked:true,avatarWrongUserBlocked:true,wrongAccountBlocked:true,missingTabHandled:true,patches,failApiCompilation,requireInlineCss,compilations,timings,requests};
   if(performanceLabel){await mkdir(new URL('performance/',output),{recursive:true});await writeFile(new URL(`performance/${performanceLabel}.json`,output),JSON.stringify(report,null,2));}
   await writeFile(new URL('browser-results.json',output),JSON.stringify(report,null,2));console.log(JSON.stringify({...report,requests:requests.length}));
 }finally{

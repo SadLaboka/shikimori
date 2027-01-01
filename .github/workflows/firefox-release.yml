@@ -48,6 +48,7 @@ jobs:
           node scripts/build-css.mjs --check
           node scripts/build-emerald-scarlet.mjs --check
           node scripts/build-gold-jade.mjs --check
+          node scripts/build-frieren-fern.mjs --check
           node scripts/build-inline-schemes.mjs --check
           pwsh -NoProfile -File tests/verify-firefox-signed.tests.ps1
           git diff --check
